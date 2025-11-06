@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 export const useForm = (initialValue) => {
-  const navigate = useNavigate
+  const navigate = useNavigate()
   const [form, setForm] = useState(initialValue)
   const {username} = form
 
@@ -18,13 +18,14 @@ export const useForm = (initialValue) => {
   }
 
    const handleSubmit = (event, onLogin) => {
-    handleReset()
-    event.preventDefault()
-    console.log(form)
-    if(onLogin != null) {
-
-      onLogin(username)
-    }
+     event.preventDefault()
+     if(onLogin !== null) {
+       console.log("hai esta aca")
+       onLogin(username)
+       localStorage.setItem("isLogged", "true");
+      }
+      navigate("/home")
+      handleReset()
   }
 
 

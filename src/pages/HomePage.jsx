@@ -6,7 +6,6 @@ const api = "https://thesimpsonsapi.com/api/characters/"
 export const HomePage = () => {
   return (
     <>
-        <NavBar/>
         <CharacterInfo/>
      </>
   )
